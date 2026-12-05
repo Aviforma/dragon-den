@@ -1,2 +1,3 @@
-// GUESS: placeholder until the shop name is decided (open decision in the handoff spec).
-export const SHOP_NAME = "Dragon Den";
+// GUESS: shop name taken from the domain (fluffandbuttons.com). Change it here if the name differs.
+export const SHOP_NAME = "Fluff & Buttons";
+export const SITE_URL = "https://fluffandbuttons.com";

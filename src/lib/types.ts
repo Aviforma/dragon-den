@@ -44,3 +44,5 @@ export interface DragonWithOwner extends Dragon {
 }
 
 export const MAX_OWNER_PHOTOS = 20;
+/** Largest owner photo upload, in bytes (10 MB). */
+export const MAX_OWNER_PHOTO_BYTES = 10 * 1024 * 1024;

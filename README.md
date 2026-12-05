@@ -38,7 +38,7 @@ With no Supabase settings, the site runs on the sample dragons in `src/lib/sampl
   Slugs like `shop` or `login` are reserved so they can't clash with site pages.
 - `dragon_claims`: hashed single-use claim codes. No public access at all.
 - `owner_profiles` / `owner_photos`: owner display name, bio and up to 20 photos.
-  Anything an owner writes is hidden until approved; editing sends it back for approval.
+  Photos up to 10 MB each. Anything an owner writes is hidden until approved; editing sends it back for approval.
 
 ### Palettes
 
@@ -48,5 +48,5 @@ Each dragon's colors must be readable on the cream background (4.5:1 contrast or
 ## Not built yet
 
 Email magic-link login, the claim flow, owner editing ("Edit my bio", photo uploads),
-the admin and moderation screens, and real photos. Shop name, Etsy links and all dragon
-copy are placeholders.
+the admin and moderation screens, and real photos. Etsy links and all dragon copy are placeholders.
+The shop name ("Fluff & Buttons", for fluffandbuttons.com) is a guess; change it in `src/lib/site.ts`.
