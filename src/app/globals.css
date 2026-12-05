@@ -1,0 +1,115 @@
+/* Sample style from the handoff spec. Placeholder: the shop owner can change these. */
+:root {
+  --cream: #fff6ea;
+  --brand: #b4380f;
+  --brand-2: #6b3fa0;
+  --text: #4a3f38;
+  --placeholder: #f7d9bf;
+  --placeholder-text: #7a4a2a;
+  --border: #f0dcc4;
+  --card: #ffffff;
+  --radius: 24px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--brand-2); }
+img { max-width: 100%; display: block; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Header ------------------------------------------------------------------ */
+.site-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 16px 48px; border-bottom: 1px solid var(--border);
+}
+.site-header .logo { font-size: 20px; font-weight: 700; color: var(--brand); text-decoration: none; }
+.site-header nav { display: flex; gap: 24px; align-items: center; }
+.site-header a, .btn { white-space: nowrap; }
+
+/* Buttons --------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px; border-radius: 22px;
+  font-size: 16px; font-family: inherit; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--btn, var(--brand));
+  background: transparent; color: var(--btn, var(--brand));
+}
+.btn.solid { background: var(--btn, var(--brand)); color: var(--btn-text, #fff); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+
+/* Layout ---------------------------------------------------------------- */
+.page { max-width: 1100px; margin: 0 auto; padding: 48px; display: flex; flex-direction: column; gap: 48px; }
+.page.tight { gap: 24px; }
+.page-title { margin: 0; font-size: 48px; color: var(--brand); line-height: 1.1; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two-col.center { align-items: center; }
+
+.photo {
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: var(--placeholder); color: var(--placeholder-text);
+  border-radius: var(--radius); text-align: center; padding: 8px;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo.portrait { aspect-ratio: 4 / 5; }
+.photo.wide { aspect-ratio: 4 / 3; }
+.photo.square { aspect-ratio: 1 / 1; border-radius: 16px; }
+
+/* Dragon page ----------------------------------------------------------- */
+.dragon { color: var(--detail); }
+.dragon h1 { margin: 0; font-size: 64px; line-height: 1.05; color: var(--primary); }
+.dragon h2 { margin: 0; color: var(--primary); }
+.dragon .facts { display: flex; flex-direction: column; gap: 16px; }
+.dragon .fact { margin: 0; font-size: 22px; color: var(--secondary); }
+.dragon .description { margin: 0; font-size: 18px; line-height: 1.6; }
+.dragon .owner-name { color: var(--secondary); font-weight: 700; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 14px; margin: 0; padding: 0; list-style: none; }
+.swatches li { display: flex; gap: 8px; align-items: center; }
+.swatch { width: 28px; height: 28px; border-radius: 14px; border: 1px solid rgba(0,0,0,.1); }
+.owner-section { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.owner-section p { margin: 0; line-height: 1.6; }
+.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.photo-grid figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.photo-grid figcaption { font-size: 14px; }
+
+/* Gallery --------------------------------------------------------------- */
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.controls input {
+  flex: 1; min-width: 240px; min-height: 44px; padding: 0 16px;
+  border: 2px solid var(--border); border-radius: 22px; font-size: 16px;
+  font-family: inherit; background: #fff; color: var(--text);
+}
+.filters { display: flex; gap: 12px; }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  background: var(--card); border-radius: 20px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px; color: var(--detail);
+}
+.card .name { font-size: 20px; font-weight: 700; color: var(--primary); text-decoration: none; }
+.card .personality { color: var(--secondary); }
+.card .status { font-size: 14px; }
+.empty { font-size: 18px; }
+
+@media (max-width: 800px) {
+  .site-header { padding: 12px 20px; }
+  .site-header nav { gap: 14px; }
+  .site-header .btn { padding: 0 14px; }
+  .page { padding: 24px 20px; gap: 32px; }
+  .two-col { grid-template-columns: 1fr; gap: 24px; }
+  .dragon h1 { font-size: 48px; }
+  .page-title { font-size: 36px; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
