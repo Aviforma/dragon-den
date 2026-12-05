@@ -1,4 +1,4 @@
-# Dragon Den
+# Dragon Den (Fluff and Buttons)
 
 A home on the web for one-of-a-kind crocheted dragons. Every dragon has its own page
 (`/ember`, the URL written to the NFC tag in its paw), with its own three-color palette.
@@ -49,4 +49,4 @@ Each dragon's colors must be readable on the cream background (4.5:1 contrast or
 
 Email magic-link login, the claim flow, owner editing ("Edit my bio", photo uploads),
 the admin and moderation screens, and real photos. Etsy links and all dragon copy are placeholders.
-The shop name ("Fluff & Buttons", for fluffandbuttons.com) is a guess; change it in `src/lib/site.ts`.
+The shop name lives in `src/lib/site.ts`.
